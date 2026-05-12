@@ -18,21 +18,21 @@ Implemented based on native Socket, built-in TCP sticky packet handling, decorat
 
 ## 🎯 核心特性 | Core Features
 - 🧩 Built-in fixed header, automatic TCP sticky packet & fragment handling  
-  🧩 内置固定包头，自动处理 TCP 粘包/分包
+  内置固定包头，自动处理 TCP 粘包/分包
 - 🎋 Use `@response` decorator to register RPC callable methods  
-  🎋 装饰器 `@response` 声明可被远程调用的方法
+  装饰器 `@response` 声明可被远程调用的方法
 - 🔁 Server ↔ Client **two-way cross function calling**  
-  🔁 服务端 ↔ 客户端 双向互相调用函数
+  服务端 ↔ 客户端 双向互相调用函数
 - 🆔 Unique UUID for each client, accurate isolation & communication  
-  🆔 客户端唯一 UUID 标识，多客户端精准隔离通信
+  客户端唯一 UUID 标识，多客户端精准隔离通信
 - ⚙️ Thread-safe send/recv queue, asynchronous non-blocking communication  
-  ⚙️ 线程安全收发队列，异步非阻塞通信
+  线程安全收发队列，异步非阻塞通信
 - 🧹 Automatically discard expired delayed response to avoid dirty data pollution  
-  🧹 自动过滤网络超时过期脏响应，杜绝旧数据污染
+  自动过滤网络超时过期脏响应，杜绝旧数据污染
 - 🪝 Support custom hook callbacks for start / connect / close events  
-  🪝 支持启动/连接/关闭自定义钩子回调
+  支持启动/连接/关闭自定义钩子回调
 - 📦 Dual mode: raw TCP stream + RPC request, clear responsibility division  
-  📦 原生 TCP 流 + RPC 请求双模式，场景职责分离
+  原生 TCP 流 + RPC 请求双模式，场景职责分离
 
 ## 🚀 快速使用 | Quick Start
 ### 1. 继承扩展服务端/客户端 | Inherit & Custom Server/Client
@@ -103,18 +103,6 @@ client.close()
 time.sleep(0.1)
 server.close()
 ```
-
-## 💡 设计亮点 | Design Highlights
-1. No redundant config, **decorator as route**, no manual registration  
-   无需额外配置，装饰器即路由，无需手动注册接口
-2. Built-in RPC timeout mechanism, auto tolerance for network jitter  
-   RPC 自带超时机制，网络波动自动容错
-3. Expired delayed responses will be discarded automatically  
-   超时延迟响应自动丢弃，不污染下次请求
-4. Pure native Python, no third-party dependencies  
-   纯原生 Python 实现，零第三方依赖
-5. Clear structure, easy secondary development and project embedding  
-   代码结构清晰，易二次开发、可嵌入任意项目
 
 ## 🌐 适用场景 | Application Scenarios
 Intranet service communication, robot interaction, inter-process communication, lightweight microservice invocation.
